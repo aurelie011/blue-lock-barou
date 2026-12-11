@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="Barou Shouei — le roi du terrain. Un hommage fan-made à Blue Lock.">
+  <title>BAROU — Le roi du terrain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #090a0d;
+      --panel: #111318;
+      --paper: #f3f0e9;
+      --muted: #9a9ba1;
+      --gold: #f5bb3d;
+      --orange: #f06b27;
+      --line: rgba(255,255,255,.13);
+      --display: "Barlow Condensed", Impact, sans-serif;
+      --body: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { color: var(--ink); background: var(--gold); }
+
+    .topbar {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      display: flex;
+      width: 100%;
+      height: 88px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7.2%;
+      border-bottom: 1px solid rgba(255,255,255,.16);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .crown {
+      width: 28px;
+      color: var(--gold);
+    }
+    .nav-links { display: flex; align-items: center; gap: 39px; }
+    .nav-links a {
+      color: rgba(255,255,255,.72);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      padding: 12px 17px;
+      border: 1px solid rgba(245,187,61,.65);
+      color: var(--gold) !important;
+    }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--paper);
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: min(850px, 100svh);
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 150px 7.2% 94px;
+      background: #101216;
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7,8,11,.96) 0%, rgba(7,8,11,.77) 38%, rgba(7,8,11,.21) 75%, rgba(7,8,11,.43) 100%),
+        linear-gradient(0deg, #090a0d 0%, transparent 25%, rgba(5,6,9,.12) 76%, rgba(5,6,9,.5) 100%),
+        url("https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=2000&q=88") center 42% / cover;
+      content: "";
+      transform: scale(1.02);
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 77% 48%, rgba(240,107,39,.2), transparent 28%),
+        linear-gradient(115deg, transparent 62%, rgba(245,187,61,.11) 63%, transparent 64%);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; width: min(620px, 60%); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 29px; height: 1px; background: var(--gold); content: ""; }
+    h1 {
+      margin: 16px 0 0 -7px;
+      font-family: var(--display);
+      font-size: clamp(110px, 18vw, 255px);
+      font-weight: 900;
+      letter-spacing: -.055em;
+      line-height: .78;
+      text-transform: uppercase;
+    }
+    .hero-subtitle {
+      margin: 18px 0 0 5px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: clamp(23px, 3vw, 39px);
+      font-weight: 600;
+      letter-spacing: .2em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .hero-copy {
+      max-width: 380px;
+      margin: 29px 0 0 5px;
+      color: rgba(243,240,233,.73);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 27px; margin: 34px 0 0 5px; }
+    .button {
+      display: inline-flex;
+      min-height: 49px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 22px;
+      border: 0;
+      background: var(--gold);
+      color: #14100a;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #ffd26b; box-shadow: 0 8px 30px rgba(245,187,61,.2); }
+    .button svg { width: 14px; }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,.82);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .text-link span { color: var(--gold); font-size: 17px; }
+    .hero-number {
+      position: absolute;
+      right: 8%;
+      bottom: 8%;
+      color: rgba(255,255,255,.86);
+      font-family: var(--display);
+      font-size: clamp(90px, 14vw, 190px);
+      font-weight: 900;
+      letter-spacing: -.06em;
+      line-height: .8;
+      opacity: .8;
+      -webkit-text-stroke: 1px rgba(255,255,255,.42);
+      text-shadow: 0 0 70px rgba(240,107,39,.25);
+    }
+    .hero-number small {
+      display: block;
+      margin: 11px 0 0 9px;
+      color: var(--gold);
+      font-family: var(--body);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .33em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    .vertical-note {
+      position: absolute;
+      top: 50%;
+      right: 3%;
+      color: rgba(255,255,255,.54);
+      font-size: 9px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+    }
+    .scroll-cue {
+      position: absolute;
+      bottom: 34px;
+      left: 7.2%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,.52);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .scroll-cue::before { width: 39px; height: 1px; background: var(--gold); content: ""; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 30px 7.2%;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #0c0d10;
+    }
+    .stat { padding: 5px 25px; border-right: 1px solid var(--line); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border-right: 0; }
+    .stat strong {
+      display: block;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 35px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .stat span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .section { padding: 112px 7.2%; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 43px; }
+    .section-heading h2 {
+      max-width: 560px;
+      margin: 13px 0 0;
+      font-family: var(--display);
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      line-height: .9;
+      text-transform: uppercase;
+    }
+    .section-heading h2 em { color: var(--gold); font-style: normal; }
+    .section-heading p { max-width: 285px; margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .cards { display: grid; grid-template-columns: 1.18fr 1fr 1fr; gap: 16px; }
+    .card {
+      position: relative;
+      min-height: 365px;
+      overflow: hidden;
+      background: var(--panel);
+      isolation: isolate;
+    }
+    .card::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      content: "";
+      filter: saturate(.72);
+      transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .4s ease;
+    }
+    .card:hover::before { filter: saturate(1); transform: scale(1.06); }
+    .card::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(7,8,10,.97), rgba(7,8,10,.08) 75%);
+      content: "";
+    }
+    .card-one::before { background-image: url("https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1000&q=85"); }
+    .card-two::before { background-image: url("https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1000&q=85"); }
+    .card-three::before { background-image: url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=85"); }
+    .card-content { position: absolute; right: 25px; bottom: 25px; left: 25px; }
+    .card-index { color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .2em; }
+    .card h3 {
+      margin: 8px 0;
+      font-family: var(--display);
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .card p { max-width: 290px; margin: 0; color: rgba(255,255,255,.67); font-size: 11px; line-height: 1.65; }
+
+    .quote-section {
+      position: relative;
+      overflow: hidden;
+      padding: 90px 7.2%;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 50% 120%, rgba(240,107,39,.17), transparent 55%),
+        #101115;
+      text-align: center;
+    }
+    .quote-mark { color: var(--gold); font-family: Georgia, serif; font-size: 75px; line-height: .8; }
+    blockquote {
+      max-width: 850px;
+      margin: 22px auto 20px;
+      font-family: var(--display);
+      font-size: clamp(32px, 5vw, 62px);
+      font-weight: 700;
+      letter-spacing: .01em;
+      line-height: 1.06;
+      text-transform: uppercase;
+    }
+    blockquote em { color: var(--gold); font-style: normal; }
+    .quote-credit { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+
+    .final-cta { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 75px 7.2%; }
+    .final-cta h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 800;
+      line-height: .95;
+      text-transform: uppercase;
+    }
+    .final-cta h2 span { color: var(--gold); }
+    .final-cta p { max-width: 350px; margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 7.2%;
+      border-top: 1px solid var(--line);
+      color: #777980;
+      font-size: 9px;
+      letter-spacing: .06em;
+    }
+    .footer strong { color: var(--paper); font-family: var(--display); font-size: 15px; letter-spacing: .1em; }
+    .aura-active .hero::after { animation: aura-pulse 1.3s ease-in-out 2; }
+    .aura-active .hero h1 { animation: king-glow 1.3s ease-in-out 2; }
+    @keyframes aura-pulse {
+      50% { background: radial-gradient(ellipse at 77% 48%, rgba(245,187,61,.48), transparent 38%); }
+    }
+    @keyframes king-glow {
+      50% { color: var(--gold); text-shadow: 0 0 48px rgba(245,187,61,.5); }
+    }
+
+    @media (max-width: 760px) {
+      .topbar { height: 72px; padding: 0 6%; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links {
+        position: absolute;
+        top: 71px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 6% 20px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(9,10,13,.97);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 15px 0; }
+      .nav-cta { align-self: flex-start; padding: 12px 17px !important; }
+      .hero { min-height: 760px; min-height: 92svh; padding: 135px 6% 100px; }
+      .hero::before {
+        background:
+          linear-gradient(90deg, rgba(7,8,11,.9), rgba(7,8,11,.48)),
+          linear-gradient(0deg, #090a0d 0%, transparent 45%, rgba(5,6,9,.25)),
+          url("https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=85") 58% center / cover;
+      }
+      .hero-content { width: 100%; }
+      h1 { font-size: clamp(112px, 27vw, 190px); }
+      .hero-number { right: 6%; bottom: 7%; font-size: 100px; }
+      .vertical-note { display: none; }
+      .scroll-cue { left: 6%; bottom: 25px; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 25px 0; padding: 26px 6%; }
+      .stat { padding: 4px 15px; }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(3) { padding-left: 0; }
+      .section { padding: 78px 6%; }
+      .section-heading { align-items: start; flex-direction: column; gap: 16px; }
+      .section-heading p { max-width: 380px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .card { min-height: 300px; }
+      .card:first-child { grid-column: 1 / -1; min-height: 340px; }
+      .quote-section { padding: 72px 6%; }
+      .final-cta { align-items: flex-start; flex-direction: column; padding: 62px 6%; }
+      .footer { align-items: flex-start; flex-direction: column; padding: 20px 6%; }
+    }
+    @media (max-width: 440px) {
+      .hero { min-height: 800px; min-height: 94svh; }
+      .hero-copy { max-width: 310px; font-size: 12px; }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .hero-number { font-size: 82px; }
+      .cards { grid-template-columns: 1fr; }
+      .card, .card:first-child { grid-column: auto; min-height: 300px; }
+      .stat strong { font-size: 31px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="Barou, accueil">
+      <svg class="crown" viewBox="0 0 32 28" fill="none" aria-hidden="true">
+        <path d="M3 7l7 6 6-10 6 10 7-6-3 17H6L3 7z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M7 20h18" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      KING / 13
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#profil">Le roi</a>
+      <a href="#arsenal">Son arsenal</a>
+      <a href="#mentalite">Mentalité</a>
+      <a class="nav-cta" href="#entree">Entrer dans l'arène</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-content">
+        <div class="eyebrow">Blue Lock · L'attaquant absolu</div>
+        <h1>Barou</h1>
+        <p class="hero-subtitle">Le roi du terrain.</p>
+        <p class="hero-copy">Il ne joue pas pour suivre le match. Il joue pour le dominer. Un seul instinct, une seule couronne : celle du buteur.</p>
+        <div class="hero-actions">
+          <a class="button" href="#profil">Découvrir le roi <span aria-hidden="true">↗</span></a>
+          <button class="text-link aura-button" type="button" aria-pressed="false"><span aria-hidden="true">✦</span> Réveiller l'aura</button>
+        </div>
+      </div>
+      <div class="hero-number" aria-label="Numéro 13">13<small>King of the pitch</small></div>
+      <div class="vertical-note">L'ego fait la légende</div>
+      <a class="scroll-cue" href="#profil">Défiler pour découvrir</a>
+    </section>
+
+    <section class="stats" id="profil" aria-label="Profil de Barou">
+      <div class="stat"><strong>13</strong><span>Numéro fétiche</span></div>
+      <div class="stat"><strong>ST</strong><span>Position · avant-centre</span></div>
+      <div class="stat"><strong>100%</strong><span>Instinct de buteur</span></div>
+      <div class="stat"><strong>ROI</strong><span>Statut · incontesté</span></div>
+    </section>
+
+    <section class="section" id="arsenal">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Un prédateur, trois armes</div>
+          <h2>Son terrain.<br><em>Ses règles.</em></h2>
+        </div>
+        <p>Chaque action a un but. Chaque espace devient une occasion. Quand Barou entre dans la zone, le match change de propriétaire.</p>
+      </div>
+      <div class="cards">
+        <article class="card card-one">
+          <div class="card-content">
+            <span class="card-index">01 — FINITION</span>
+            <h3>Le tir du roi</h3>
+            <p>Puissance, précision, sang-froid. Une fraction de seconde lui suffit pour transformer une ouverture en but.</p>
+          </div>
+        </article>
+        <article class="card card-two">
+          <div class="card-content">
+            <span class="card-index">02 — INSTINCT</span>
+            <h3>Chasseur d'espaces</h3>
+            <p>Il lit le terrain comme une proie. Le moindre angle devient une ligne de tir.</p>
+          </div>
+        </article>
+        <article class="card card-three">
+          <div class="card-content">
+            <span class="card-index">03 — EGO</span>
+            <h3>Jamais sujet</h3>
+            <p>Il ne se contente pas d'être dans le jeu. Il impose son rythme et force le monde à le regarder.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-section" id="mentalite">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <blockquote>Sur ce terrain, il n'y a qu'un seul roi.<br><em>Et c'est moi.</em></blockquote>
+      <div class="quote-credit">La mentalité Barou · Blue Lock</div>
+    </section>
+
+    <section class="final-cta" id="entree">
+      <div>
+        <h2>Le trône n'attend<br><span>personne.</span></h2>
+        <p>Garde les yeux sur le but. Le reste du monde n'est que décor.</p>
+      </div>
+      <a class="button" href="#accueil">Retour au sommet <span aria-hidden="true">↑</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>KING / 13</strong>
+    <span>Site fan-made non officiel · Blue Lock appartient à ses créateurs et ayants droit.</span>
+    <span>Fait pour les fans du roi.</span>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const nav = document.querySelector(".nav-links");
+    const auraButton = document.querySelector(".aura-button");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        nav.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    auraButton.addEventListener("click", () => {
+      const isActive = document.body.classList.toggle("aura-active");
+      auraButton.setAttribute("aria-pressed", String(isActive));
+      window.setTimeout(() => {
+        document.body.classList.remove("aura-active");
+        auraButton.setAttribute("aria-pressed", "false");
+      }, 2700);
+    });
+  </script>
+</body>
+</html>
